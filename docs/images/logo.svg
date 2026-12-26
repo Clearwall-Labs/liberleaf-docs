@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c8a60"/>
+      <stop offset="1" stop-color="#185a3c"/>
+    </linearGradient>
+    <clipPath id="leaf"><path d="M13 53C4 27 23 7 55 7c2 32-17 52-42 46z"/></clipPath>
+    <mask id="veins" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <path fill="#fff" d="M0 0h64v64H0z"/>
+      <g fill="none" stroke="#000" stroke-linecap="round">
+        <path stroke-width="3.4" d="M12 54.3L49 13"/>
+        <path stroke-width="4" d="M39.5 28.5h8M34 37h11M27.5 45.5h9"/>
+      </g>
+    </mask>
+  </defs>
+  <rect width="1024" height="1024" rx="232" fill="url(#g)"/>
+  <g transform="translate(121.6 121.6) scale(12.2)">
+    <g mask="url(#veins)"><g clip-path="url(#leaf)">
+      <path fill="#a0d8b9" d="M9 57.5L58 2.5H0V64z"/>
+      <path fill="#fff" d="M9 57.5L58 2.5V64H0z"/>
+    </g></g>
+    <path fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" d="M6.5 60.5l4.2-4.7"/>
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+# Questions and answers
+
+## Can I download it?
+
+Not yet. Liberleaf is in alpha and there's no public release.
+
+## Is it free?
+
+Yes, and it's meant to stay that way: no paid version, ads or account.
+
+## Is it open source?
+
+That's the plan. The source is currently private and is planned to go public under the AGPL, a licence that lets anyone use, study, change and share it.
+
+## Can a harmful PDF hurt my computer?
+
+Liberleaf makes that much harder: the drawing engine is locked in a sandbox, the rest of the code that reads it is memory-safe, and scripts never run. If you turn it on, your antivirus also checks each PDF first. No app can promise it's impossible. [How it works](SECURITY-DESIGN.md).
+
+## Does it work on Mac or Linux?
+
+Not yet. Windows comes first; macOS and Linux are planned.
+
+## Which languages can text recognition read?
+
+English only for now. More are planned.
+
+## Does it upload my documents?
+
+No. Everything, including text recognition and read aloud, happens on your computer. [Privacy](PRIVACY.md) says what can go online.
+
+## Can it edit the text in a PDF?
+
+Not yet, but it's high on the [roadmap](ROADMAP.md). Today you can add text boxes, fill forms, mark up and change pages.
+
+## Can I sign a PDF?
+
+Not yet. Digital signatures are high on the roadmap too.
+
+## Can I trust the redaction?
+
+It deletes the content and checks before you can save, and [the pictures here](SECURITY-DESIGN.md#redaction-removes-the-content-and-checks) show the difference. It's still being tested and has known limits, listed on that page, so look over important files yourself.
+
+## Is it safe to use for important files?
+
+It's still being tested, so keep a backup.
+
+## Is it made with AI?
+
+Mostly, yes. [How AI is used](AI-DISCLOSURE.md) explains what that means.
+
+## How do I report a security problem?
+
+[Privately, on GitHub](SECURITY.md).
