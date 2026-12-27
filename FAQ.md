@@ -14,7 +14,7 @@ That's the plan. The source is currently private and is planned to go public und
 
 ## Can a harmful PDF hurt my computer?
 
-Liberleaf makes that much harder: the engines that draw pages and read scans are locked in a sandbox, the rest of Liberleaf's code that reads it is memory-safe, and scripts never run. If you turn it on, your antivirus also checks each PDF first. No app can promise it's impossible. [How it works](SECURITY-DESIGN.md).
+Liberleaf makes that much harder: the engines that draw pages and read scans are locked in a sandbox, the rest of Liberleaf's code that reads it is written in memory-safe Rust, and scripts never run. If you turn it on, your antivirus also checks each PDF first. No app can promise it's impossible. [How it works](SECURITY-DESIGN.md).
 
 ## Does it work on Mac or Linux?
 

@@ -1,6 +1,6 @@
 # Privacy
 
-Checked against the test build of Dec 26, 2026.
+Checked against the test build of Dec 27, 2026.
 
 ## In short
 

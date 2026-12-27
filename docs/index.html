@@ -37,7 +37,7 @@
   <p>Edit pages, fill forms, mark up, turn scans into searchable text and truly redact, all on your own computer. No ads. No account. No tracking. No uploads.</p>
   <p>PDFs can carry attacks, so Liberleaf has three lines of defense: the engines that draw pages and read scans are locked in a sandbox, the rest of Liberleaf's code that reads them is written in memory-safe Rust, and, if you turn it on, your antivirus checks each PDF before it opens. Scripts inside a PDF never run. Links show where they really go before you click through. And when you redact something, Liberleaf doesn't just cover it: it deletes it, then checks that it's gone.</p>
   <p>Long document? Switch to a clean, distraction-free reader, or have it read aloud, without your file leaving your computer.</p>
-  <p class="status"><strong>Status: alpha.</strong> Liberleaf already handles most everyday PDF tasks and is improving fast. It's still being tested, so keep a backup of important files. <strong>High on the roadmap:</strong> editing existing text and digital signatures. There's no public release yet. The source is currently private and is planned to go public under the AGPL.</p>
+  <p class="status"><strong>Status: alpha.</strong> Liberleaf already handles most everyday PDF tasks. New features and security improvements are added often. It's still being tested, so keep a backup of important files. <strong>High on the roadmap:</strong> editing existing text and digital signatures. There's no public release yet. The source is currently private and is planned to go public under the AGPL.</p>
 </section>
 <figure class="wide"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/main-dark.png">
@@ -64,7 +64,7 @@
   <p>In the current test builds, on Windows only for now, including the sandbox and read aloud. <a href="https://github.com/Clearwall-Labs/liberleaf-docs/blob/main/FEATURES.md">See every feature</a>.</p>
   <div class="cards five">
     <div><h3>Read</h3><p>Tabs, windows and split view. Search, bookmarks, and dark or colored pages. A clean reader, read aloud, and your place kept if you want.</p></div>
-    <div><h3>Mark up</h3><p>Highlights, notes, text boxes, shapes and pen, with comments and replies that other PDF apps can show. Copy a piece of a page as a picture.</p></div>
+    <div><h3>Mark up</h3><p>Highlights, notes, text boxes, shapes and pen. Recolor marks, and move or resize shapes. Comments and replies that other PDF apps can show. Copy a piece of a page as a picture.</p></div>
     <div><h3>Edit</h3><p>Move, insert, split and combine pages. Fill and flatten forms. Compress a file. Turn scans into searchable text (English only for now).</p></div>
     <div><h3>Protect</h3><p>True redaction, passwords with AES-256 encryption, link warnings, an optional antivirus check, and a safer way to print files you don't trust.</p></div>
     <div><h3>Make it yours</h3><p>Side rail or classic menus, eight themes, and any command with Ctrl+K. Install it, or run a portable copy.</p></div>
@@ -95,19 +95,19 @@
   <source media="(prefers-color-scheme: dark)" srcset="images/link-warning-closeup-dark.png">
   <img src="images/link-warning-closeup-light.png" width="472" height="665" alt="Liberleaf's warning before opening a PDF link that poses as PayPal but goes to a look-alike site. It shows the full address, the real site, and warnings about look-alike letters, the @ trick and an unencrypted address.">
 </picture><figcaption>A link that poses as PayPal, but goes to a look-alike site.</figcaption></figure>
-  <p><strong>Honest about its limits.</strong> <a href="https://github.com/Clearwall-Labs/liberleaf-docs/blob/main/SECURITY-DESIGN.md">How Liberleaf keeps you safe</a> also says what it can't do yet, and <a href="https://github.com/Clearwall-Labs/liberleaf-docs/blob/main/PRIVACY.md">Privacy</a> lists everything that can go online.</p>
+  <p><strong>What it can't do.</strong> <a href="https://github.com/Clearwall-Labs/liberleaf-docs/blob/main/SECURITY-DESIGN.md">How Liberleaf keeps you safe</a> lists its limits, and <a href="https://github.com/Clearwall-Labs/liberleaf-docs/blob/main/PRIVACY.md">Privacy</a> lists everything that can go online.</p>
 </section>
 
 <section id="health">
   <h2>Project health</h2>
 <!-- project-health:start (filled in by a script) -->
 <ul>
-  <li><strong>441 automated tests pass</strong> (367 for the PDF engine and app, 74 for the interface). Last full run: Dec 27, 2026, build 0.1.0-dev.136.</li>
+  <li><strong>470 automated tests pass</strong> (388 for the PDF engine and app, 82 for the interface). Last full run: Dec 28, 2026, build 0.1.0-dev.139.</li>
   <li><strong>Security tests:</strong> on Windows, tests run a small test program in the same sandbox the PDF reader uses, and confirm it can't read or write your files, open a network connection, start programs or get into another tab's sandbox.</li>
   <li><strong>Security tests:</strong> the redaction check is itself tested on 24 sample PDFs, most with something left behind on purpose. It has to catch every leak and pass every clean file.</li>
   <li><strong>Checked on every push to the main version:</strong> the engine and app tests on Windows and Linux, and the interface tests on Linux; strict code checks; damaged and random files thrown at the PDF code (fuzzing); known security problems and licenses of every Rust library; Liberleaf's own memory-unsafe code stays inside four listed parts.</li>
 </ul>
-<p class="small">136 commits since Nov 16, 2026. Last code update: Dec 27, 2026. Figures as of Dec 27, 2026.</p>
+<p class="small">139 commits since Nov 16, 2026. Last code update: Dec 28, 2026. Figures as of Dec 28, 2026.</p>
 <!-- project-health:end -->
 </section>
 

@@ -15,7 +15,7 @@ Nothing on this page is finished yet. The order can change, and there are no dat
 
 ## Next
 
-- **Everyday gaps:** document properties and attachments, two-page view, a hand tool, more printing choices, moving, resizing and recoloring marks, better touch support
+- **Everyday gaps:** a list of attached files, two-page view, a hand tool, better touch support
 - **Sign and stamp:** a picture of your signature, stamps, watermarks, page numbers, headers and footers, Bates numbers for legal work
 - **Pictures:** turn pictures into a PDF and pages into pictures, add a picture to a page, crop pages
 - **Safety tools:** see what's hidden in a PDF, with its scripts explained in plain words; make a safe copy without scripts and hidden data; find emails, phone numbers and ID numbers to redact

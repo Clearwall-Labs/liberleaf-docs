@@ -10,7 +10,7 @@ PDFs can carry attacks, so Liberleaf has three lines of defense: the engines tha
 
 Long document? Switch to a clean, distraction-free reader, or have it read aloud, without your file leaving your computer.
 
-**Status: alpha.** Liberleaf already handles most everyday PDF tasks and is improving fast. It's still being tested, so keep a backup of important files. **High on the roadmap:** editing existing text and digital signatures. There's no public release yet. The source is currently private and is planned to go public under the AGPL.
+**Status: alpha.** Liberleaf already handles most everyday PDF tasks. New features and security improvements are added often. It's still being tested, so keep a backup of important files. **High on the roadmap:** editing existing text and digital signatures. There's no public release yet. The source is currently private and is planned to go public under the AGPL.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/main-dark.png">
@@ -37,7 +37,7 @@ These work in the current test builds, **on Windows only for now**, including th
 | Task | What you can do |
 |---|---|
 | **Read** | Tabs and separate windows, split view, search, thumbnails, bookmarks (with suggestions), dark or colored pages, a distraction-free reader, read aloud, and your place kept if you want |
-| **Mark up** | Highlight, underline, strike out, notes, text boxes, shapes and pen; comments with replies; copy a piece of a page as a picture |
+| **Mark up** | Highlight, underline, strike out, notes, text boxes, shapes and pen; recolor marks, and move or resize shapes; comments with replies; copy a piece of a page as a picture |
 | **Edit** | Rotate, delete, move, insert, extract, split and combine pages; fill and flatten forms; compress; add searchable text to scans |
 | **Protect** | True redaction, passwords with AES-256 encryption, link warnings, an optional antivirus check, a safer way to print files you don't trust |
 | **Make it yours** | Side rail or classic menus, eight themes, find any command with Ctrl+K, installed or as a portable copy |
@@ -56,12 +56,12 @@ None of these are finished yet. The [roadmap](ROADMAP.md) has the full list.
 ## Project health
 
 <!-- project-health:start (filled in by a script) -->
-- **441 automated tests pass** (367 for the PDF engine and app, 74 for the interface). Last full run: Dec 27, 2026, build 0.1.0-dev.136.
+- **470 automated tests pass** (388 for the PDF engine and app, 82 for the interface). Last full run: Dec 28, 2026, build 0.1.0-dev.139.
 - **Security tests:** on Windows, tests run a small test program in the same sandbox the PDF reader uses, and confirm it can't read or write your files, open a network connection, start programs or get into another tab's sandbox.
 - **Security tests:** the redaction check is itself tested on 24 sample PDFs, most with something left behind on purpose. It has to catch every leak and pass every clean file.
 - **Checked on every push to the main version:** the engine and app tests on Windows and Linux, and the interface tests on Linux; strict code checks; damaged and random files thrown at the PDF code (fuzzing); known security problems and licenses of every Rust library; Liberleaf's own memory-unsafe code stays inside four listed parts.
 
-<sub>136 commits since Nov 16, 2026. Last code update: Dec 27, 2026. Figures as of Dec 27, 2026.</sub>
+<sub>139 commits since Nov 16, 2026. Last code update: Dec 28, 2026. Figures as of Dec 28, 2026.</sub>
 <!-- project-health:end -->
 
 ## Privacy and security
