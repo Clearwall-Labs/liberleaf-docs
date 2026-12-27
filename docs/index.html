@@ -102,12 +102,12 @@
   <h2>Project health</h2>
 <!-- project-health:start (filled in by a script) -->
 <ul>
-  <li><strong>440 automated tests pass</strong> (366 for the PDF engine and app, 74 for the interface). Last full run: Dec 27, 2026, build 0.1.0-dev.135.</li>
+  <li><strong>441 automated tests pass</strong> (367 for the PDF engine and app, 74 for the interface). Last full run: Dec 27, 2026, build 0.1.0-dev.136.</li>
   <li><strong>Security tests:</strong> on Windows, tests run a small test program in the same sandbox the PDF reader uses, and confirm it can't read or write your files, open a network connection, start programs or get into another tab's sandbox.</li>
   <li><strong>Security tests:</strong> the redaction check is itself tested on 24 sample PDFs, most with something left behind on purpose. It has to catch every leak and pass every clean file.</li>
   <li><strong>Checked on every push to the main version:</strong> the engine and app tests on Windows and Linux, and the interface tests on Linux; strict code checks; damaged and random files thrown at the PDF code (fuzzing); known security problems and licenses of every Rust library; Liberleaf's own memory-unsafe code stays inside four listed parts.</li>
 </ul>
-<p class="small">135 commits since Nov 16, 2026. Last code update: Dec 27, 2026. Figures as of Dec 27, 2026.</p>
+<p class="small">136 commits since Nov 16, 2026. Last code update: Dec 27, 2026. Figures as of Dec 27, 2026.</p>
 <!-- project-health:end -->
 </section>
 

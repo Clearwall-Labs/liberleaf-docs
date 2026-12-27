@@ -1,6 +1,6 @@
 # How Liberleaf keeps you safe
 
-What Liberleaf does to protect you and your documents, why, and where its limits are. The pictures show Liberleaf's real interface with made-up documents and results. The side-by-side redaction comparison is a real test on a sample file. To report a problem, see [SECURITY.md](SECURITY.md).
+What Liberleaf does to protect you and your documents, why, and where its limits are. The pictures show Liberleaf's real interface with made-up documents and results. The two side-by-side comparisons, of redaction and of the antivirus check, are real tests on sample files. To report a problem, see [SECURITY.md](SECURITY.md).
 
 ## Three lines of defense
 
@@ -33,6 +33,13 @@ Help > About shows the sandbox, the PDF engine, text recognition, and whether th
 An antivirus normally checks files as they're opened, but it usually can't look inside a PDF that needs a password to open. If you turn on the check in Settings, Liberleaf asks your antivirus about each PDF before it opens, and about the attachments and scripts inside. For a protected one, it does that once you unlock it. If your antivirus calls something unsafe, Liberleaf gets no answer, or part of the PDF can't be checked, the PDF stays closed. An antivirus may read only part of a large file, and doesn't say so.
 
 It works through a part of Windows made for this. So far we've tested it only with Microsoft Defender. No antivirus finds everything, so this comes on top of the other two lines of defense, not instead of them.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/antivirus-proof-dark.png">
+  <img src="docs/images/antivirus-proof-light.png" alt="The same harmless test PDF, locked with a password, opened twice in Liberleaf. With the antivirus check on, it stays closed and a message says: Antivirus test.pdf was not opened: your antivirus says it is not safe. With the check off, it opens, and its page says that it is harmless and is not a virus.">
+</picture>
+
+This is the real check with Microsoft Defender and a harmless test PDF. Inside is a line of text Microsoft made for testing this kind of check, not a virus. It shows that the check can see inside a locked PDF once you unlock it. It doesn't show that every harmful file would be found.
 
 ## Each document is kept apart
 
