@@ -9,7 +9,7 @@ Liberleaf's source code is planned to go public under the AGPL, which will let a
 - Once there are public releases, share **unmodified** official builds under the Liberleaf name and logo.
 - Once the source is public, say that your project is "based on Liberleaf" or "a fork of Liberleaf".
 
-## Please don't
+## You may not
 
 - Publish a modified version, fork or rebuild under the Liberleaf name or with its logo. Give it its own name and icon, and say it's based on Liberleaf.
 - Bundle anything called Liberleaf with ads, offers or other software.

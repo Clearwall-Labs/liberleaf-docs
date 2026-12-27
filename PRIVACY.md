@@ -10,9 +10,9 @@ Checked against the test build of Dec 26, 2026.
 ## What goes online
 
 - **Update checks** are off until you turn them on. When they're on, Liberleaf asks GitHub whether there's a new version when a window opens, at most once a day. If it gets no usable answer, which is always the case until the first public release, it asks again the next time a window opens. It also asks when you click Check for updates. If you accept an update, it's downloaded from GitHub. Like any website, GitHub then sees your internet address.
-- **Links** open in your web browser or email app, only when you choose to open them. If you look a link up with a checking service first, that service gets the address.
+- **Links** open in your web browser or email app, only when you choose to open them. If you look a link up with a checking service first, that service gets the address, a fingerprint of it, or only the site's name.
 - **Installing** downloads WebView2 from Microsoft if your PC doesn't have it. Windows 11 comes with it.
-- **Web pages from the Help menu,** such as Liberleaf's page on GitHub, open in your browser when you click them. The user guide is built in and works offline.
+- **Web pages from the Help menu,** such as Liberleaf's page on GitHub, open in your browser when you click them. The user guide is built in and works offline. GitHub hosts Liberleaf's website and pages, so it sees your internet address when you visit them.
 - **Your antivirus** can check each PDF before it opens, if you turn that on. Liberleaf doesn't send the PDF anywhere itself, but an antivirus may send suspicious files to its maker, as it may with any file on your computer. Liberleaf shows whether Microsoft Defender is set to do that, and where to change it. If it is, Liberleaf asks before turning the check on.
 
 A PDF can't make Liberleaf download or send anything by itself.
@@ -35,4 +35,4 @@ Windows keeps WebView2 up to date separately, and a new version could behave dif
 
 ## Before you share a PDF
 
-Saving normally adds your changes after the file's original contents. That leaves the part of the file that was signed unchanged, but a comment you deleted or a form answer you changed can still be in the file if it was saved there before. Redacting or compressing makes a completely new copy without those leftovers. One rare exception: in a PDF tagged for screen readers, the description of a deleted comment can remain.
+Saving normally adds your changes after the file's original contents. That leaves the part of the file that was signed unchanged, but a comment you deleted or a form answer you changed can still be in the file if it was saved there before. Redacting or compressing makes a completely new copy without those leftovers, and saving after changing pages rewrites the file without them. One rare exception: in a PDF tagged for screen readers, the description of a deleted comment can remain. After redacting, compressing, changing pages, adding a password or flattening a form, signatures in the result are no longer valid.

@@ -49,7 +49,7 @@
   <div class="cards">
     <div><h3>Redaction that deletes, then checks</h3><p>A black box drawn over text often leaves the text in the file. Liberleaf removes the content, checks the copy, and won't save it if a check fails. It can also find and remove the same words in the rest of the file's text. In scans and pictures, draw boxes instead.</p></div>
     <div><h3>Three lines of defense against harmful PDFs</h3><p>The engines that draw your PDFs and read scans are locked in a sandbox that blocks them from opening your files, reaching the network or starting programs. Each tab gets its own by default. The rest of Liberleaf's code that reads your file is written in memory-safe Rust, and scripts inside a PDF never run. The third is off until you turn it on: your antivirus checks each PDF before it opens. That includes the attachments and scripts inside a password-protected PDF once you unlock it, where an antivirus can't normally look.</p></div>
-    <div><h3>Links show where they really go</h3><p>You see a web link's whole address before it opens, with a warning for letters from other alphabets and other tricks. You can look up what services such as VirusTotal know about it first (they get the address).</p></div>
+    <div><h3>Links show where they really go</h3><p>You see a web link's whole address before it opens, with a warning for letters from other alphabets and other tricks. You can look up what services such as VirusTotal know about it first (they get the address, a fingerprint of it, or only the site's name).</p></div>
     <div><h3>Compression without guessing</h3><p>See what each choice saves, what it costs, and the exact new size, before you save. Text stays text.</p></div>
     <div><h3>A reader for long documents</h3><p>Only the text, in the size, spacing and colors you like. Repeated page headers and numbers are left out. Have it read aloud, with each word marked, by the voices on your computer.</p></div>
     <div><h3>Bookmarks for files that have none</h3><p>Liberleaf can suggest an outline from the headings. You check it before it's added.</p></div>
@@ -93,8 +93,8 @@
 </picture><figcaption>Both copies look the same. With boxes drawn on top, everything is still in the file. In the copy redacted with Liberleaf, it is gone.</figcaption></figure>
   <figure><picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/link-warning-closeup-dark.png">
-  <img src="images/link-warning-closeup-light.png" width="472" height="665" alt="Liberleaf's warning before opening a PDF link whose text says PayPal but whose address goes to a look-alike site. It shows the full address, the real site, and warnings about look-alike letters, the @ trick and an unencrypted address.">
-</picture><figcaption>A link that says PayPal, but goes to a look-alike site.</figcaption></figure>
+  <img src="images/link-warning-closeup-light.png" width="472" height="665" alt="Liberleaf's warning before opening a PDF link that poses as PayPal but goes to a look-alike site. It shows the full address, the real site, and warnings about look-alike letters, the @ trick and an unencrypted address.">
+</picture><figcaption>A link that poses as PayPal, but goes to a look-alike site.</figcaption></figure>
   <p><strong>Honest about its limits.</strong> <a href="https://github.com/Clearwall-Labs/liberleaf-docs/blob/main/SECURITY-DESIGN.md">How Liberleaf keeps you safe</a> also says what it can't do yet, and <a href="https://github.com/Clearwall-Labs/liberleaf-docs/blob/main/PRIVACY.md">Privacy</a> lists everything that can go online.</p>
 </section>
 
@@ -102,12 +102,12 @@
   <h2>Project health</h2>
 <!-- project-health:start (filled in by a script) -->
 <ul>
-  <li><strong>414 automated tests pass</strong> (349 for the PDF engine and app, 65 for the interface). Last full run: Dec 27, 2026, build 0.1.0-dev.126.</li>
-  <li><strong>Security proof:</strong> on Windows, tests run a small test program in the same sandbox the PDF reader uses, and confirm it can't read or write your files, connect to the network or start programs.</li>
-  <li><strong>Security proof:</strong> the redaction check is itself tested on 22 sample PDFs, most with something left behind on purpose. It has to catch every leak and pass every clean file.</li>
+  <li><strong>424 automated tests pass</strong> (359 for the PDF engine and app, 65 for the interface). Last full run: Dec 27, 2026, build 0.1.0-dev.132.</li>
+  <li><strong>Security tests:</strong> on Windows, tests run a small test program in the same sandbox the PDF reader uses, and confirm it can't read or write your files, open a network connection, start programs or get into another tab's sandbox.</li>
+  <li><strong>Security tests:</strong> the redaction check is itself tested on 24 sample PDFs, most with something left behind on purpose. It has to catch every leak and pass every clean file.</li>
   <li><strong>Checked on every push to the main version:</strong> the engine and app tests on Windows and Linux, and the interface tests on Linux; strict code checks; damaged and random files thrown at the PDF code (fuzzing); known security problems and licenses of every Rust library; Liberleaf's own memory-unsafe code stays inside four listed parts.</li>
 </ul>
-<p class="small">127 commits since Nov 16, 2026. Last code update: Dec 27, 2026. Figures as of Dec 27, 2026.</p>
+<p class="small">132 commits since Nov 16, 2026. Last code update: Dec 27, 2026. Figures as of Dec 27, 2026.</p>
 <!-- project-health:end -->
 </section>
 

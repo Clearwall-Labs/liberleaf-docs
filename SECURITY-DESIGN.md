@@ -36,7 +36,7 @@ It works through a part of Windows made for this. So far we've tested it only wi
 
 ## Each document is kept apart
 
-Every tab gets its own sandboxed program, so a harmful PDF is kept from reaching your other open documents through it. You can share one to save memory, and Settings says what that would risk.
+Every tab gets its own sandboxed program, and Windows keeps those programs out of each other, so a harmful PDF is kept from reaching your other open documents through it. You can share one to save memory, and Settings says what that would risk.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/worker-per-tab-closeup-dark.png">
@@ -61,9 +61,10 @@ Both copies look the same. With boxes drawn on top, every phone number and ID is
 
 **Known limits:**
 
-- Listing words doesn't find words inside pictures, such as scans. Draw boxes there.
+- Listing words doesn't find words inside pictures, such as scans, or letters drawn as shapes. Draw boxes there.
 - Attached files, scripts and hidden layers are removed only if you check their boxes. Words inside an attached file, such as a Word document, may not be found, so remove attachments if you're not sure.
-- The second reader doesn't check text inside repeating patterns or soft masks (rare ways of drawing on a page), or what an embedded font reveals.
+- Repeating patterns and soft masks are less common ways of drawing on a page. Text and pictures in them are removed under a box, and a pattern loses them everywhere it repeats. Liberleaf checks this, but the second reader doesn't. Letters drawn as shapes inside them stay.
+- What an embedded font reveals isn't checked.
 
 For anything critical, look over the result yourself.
 
@@ -71,10 +72,10 @@ For anything critical, look over the result yourself.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/link-warning-closeup-dark.png">
-  <img src="docs/images/link-warning-closeup-light.png" width="472" alt="Liberleaf's warning before opening a PDF link whose text says PayPal but whose address goes to a look-alike site. It shows the full address, the real site, and warnings about look-alike letters, the @ trick and an unencrypted address.">
+  <img src="docs/images/link-warning-closeup-light.png" width="472" alt="Liberleaf's warning before opening a PDF link that poses as PayPal but goes to a look-alike site. It shows the full address, the real site, and warnings about look-alike letters, the @ trick and an unencrypted address.">
 </picture>
 
-A link's text can say anything. This one says PayPal, but goes to a site whose name only looks like it. For web links, Liberleaf shows the full address and explains the tricks it finds: letters from another alphabet, a fake name before "@", no encryption.
+A link's text can say anything. This one was written as a PayPal link, but goes to a site whose name only looks like it. For web links, Liberleaf shows the full address and explains the tricks it finds: letters from another alphabet, a fake name before "@", no encryption. It can't spot every imitation, such as a 1 in place of an l, so read the site's name yourself.
 
 ## Text recognition never uploads your document
 
