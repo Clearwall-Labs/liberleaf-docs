@@ -6,19 +6,19 @@ Not yet. Liberleaf is in alpha and there's no public release.
 
 ## Is it free?
 
-Yes, and it's meant to stay that way: no paid version, ads or account.
+Yes, and it will stay free: no paid version, ads or account.
 
 ## Is it open source?
 
-That's the plan. The source is currently private and is planned to go public under the AGPL, a licence that lets anyone use, study, change and share it.
+That's the plan. The source is currently private and is planned to go public under the AGPL, a license that lets anyone use, study, change and share it.
 
 ## Can a harmful PDF hurt my computer?
 
-Liberleaf makes that much harder: the drawing engine is locked in a sandbox, the rest of the code that reads it is memory-safe, and scripts never run. If you turn it on, your antivirus also checks each PDF first. No app can promise it's impossible. [How it works](SECURITY-DESIGN.md).
+Liberleaf makes that much harder: the engines that draw pages and read scans are locked in a sandbox, the rest of Liberleaf's code that reads it is memory-safe, and scripts never run. If you turn it on, your antivirus also checks each PDF first. No app can promise it's impossible. [How it works](SECURITY-DESIGN.md).
 
 ## Does it work on Mac or Linux?
 
-Not yet. Windows comes first; macOS and Linux are planned.
+Not yet. Windows comes first, and we test it on Windows 11 (64-bit Intel or AMD). macOS and Linux are planned.
 
 ## Which languages can text recognition read?
 

@@ -15,7 +15,7 @@ Nothing on this page is finished yet. The order can change, and there are no dat
 
 ## Next
 
-- **Everyday gaps:** document properties and attachments, two-page view, a hand tool, more printing choices, changing marks that are already in a file, better touch support
+- **Everyday gaps:** document properties and attachments, two-page view, a hand tool, more printing choices, moving, resizing and recoloring marks, better touch support
 - **Sign and stamp:** a picture of your signature, stamps, watermarks, page numbers, headers and footers, Bates numbers for legal work
 - **Pictures:** turn pictures into a PDF and pages into pictures, add a picture to a page, crop pages
 - **Safety tools:** see what's hidden in a PDF, with its scripts explained in plain words; make a safe copy without scripts and hidden data; find emails, phone numbers and ID numbers to redact
@@ -47,5 +47,5 @@ Nothing on this page is finished yet. The order can change, and there are no dat
 
 - macOS and Linux
 - More ways to install on Windows: winget, and packages for workplaces
-- Full use by keyboard and screen reader, before version 1.0
+- Full use by keyboard and screen reader
 - Optional AI helpers for summaries, questions and translation. You'd have to turn them on, starting with ones that run on your own computer

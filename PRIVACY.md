@@ -9,9 +9,9 @@ Checked against the test build of Dec 26, 2026.
 
 ## What goes online
 
-- **Update checks** are off until you turn them on. When they're on, Liberleaf asks GitHub once a day whether there's a new version. It also asks when you click Check for updates. If you accept an update, it's downloaded from GitHub. Like any website, GitHub then sees your internet address.
+- **Update checks** are off until you turn them on. When they're on, Liberleaf asks GitHub whether there's a new version when a window opens, at most once a day. If it gets no usable answer, which is always the case until the first public release, it asks again the next time a window opens. It also asks when you click Check for updates. If you accept an update, it's downloaded from GitHub. Like any website, GitHub then sees your internet address.
 - **Links** open in your web browser or email app, only when you choose to open them. If you look a link up with a checking service first, that service gets the address.
-- **Setup** downloads WebView2 from Microsoft if your PC doesn't have it. Windows 11 comes with it.
+- **Installing** downloads WebView2 from Microsoft if your PC doesn't have it. Windows 11 comes with it.
 - **Web pages from the Help menu,** such as Liberleaf's page on GitHub, open in your browser when you click them. The user guide is built in and works offline.
 - **Your antivirus** can check each PDF before it opens, if you turn that on. Liberleaf doesn't send the PDF anywhere itself, but an antivirus may send suspicious files to its maker, as it may with any file on your computer. Liberleaf shows whether Microsoft Defender is set to do that, and where to change it. If it is, Liberleaf asks before turning the check on.
 
@@ -27,5 +27,12 @@ Windows keeps WebView2 up to date separately, and a new version could behave dif
 
 - **Text recognition** runs on your computer.
 - **Read aloud** offers only the voices on your computer. Voices that need the internet are left out, because they would send your document's text away.
-- **Recent files and open tabs** are remembered only if you say yes. You can clear the list or turn it off in Settings.
-- **Your settings,** and the name you choose for comments. That name is saved in the comments you add, so people you send the file to can see it.
+- **Recent files, open tabs and the last page you read in each file** are remembered only if you say yes. You can clear them or turn this off in Settings.
+- **Your settings,** the link sites you chose to trust, and the name you choose for comments. That name is saved in the comments you add, so people you send the file to can see it.
+- **A report beside each redacted copy.** It lists the checks, never the words you removed.
+
+**Where it's kept:** in Liberleaf's folders under AppData, or in the `data` folder of a portable copy. Help > About shows the exact places. Windows also keeps a small folder and registry entry for the sandbox, even for a portable copy. Uninstalling keeps your settings and lists unless you check the box to delete them, and leaves the sandbox entry.
+
+## Before you share a PDF
+
+Saving normally adds your changes after the file's original contents. That leaves the part of the file that was signed unchanged, but a comment you deleted or a form answer you changed can still be in the file if it was saved there before. Redacting or compressing makes a completely new copy without those leftovers. One rare exception: in a PDF tagged for screen readers, the description of a deleted comment can remain.

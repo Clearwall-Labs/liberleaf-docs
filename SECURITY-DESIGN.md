@@ -2,12 +2,13 @@
 
 What Liberleaf does to protect you and your documents, why, and where its limits are. The pictures show Liberleaf's real interface with made-up documents and results. The side-by-side redaction comparison is a real test on a sample file. To report a problem, see [SECURITY.md](SECURITY.md).
 
-## Two lines of defence
+## Three lines of defense
 
 PDFs are complicated, and harmful ones attack the program that opens them.
 
-1. **A sandbox for the riskiest part.** The engine that draws your PDFs (PDFium, also used in Chrome) runs in a separate program inside a Windows sandbox. It can't open your files, reach the network or start programs.
-2. **Memory-safe code for the rest.** Liberleaf's own code also reads the file, for things like links, forms, redaction and saving. That code runs outside the sandbox. It's written in Rust, in a way that rules out the memory mistakes that many attacks on PDF readers rely on, and it's tested with damaged and random files.
+1. **A sandbox for the riskiest part.** The engine that draws your PDFs (PDFium, also used in Chrome) and the one that reads text in scans (Tesseract) run in a separate program inside a Windows sandbox. It blocks them from opening your files, reaching the network or starting programs.
+2. **Memory-safe code for the rest.** Liberleaf's own code also reads the file, for things like links, forms, redaction and saving. That code runs outside the sandbox. It's written in Rust, in a way that rules out the memory mistakes that many attacks on PDF readers rely on. A few of the libraries it uses have small parts without that guarantee. It's tested with damaged and random files.
+3. **Your antivirus, if you turn it on.** It checks each PDF before it opens, and [inside locked ones](#your-antivirus-can-check-inside-locked-pdfs) once you unlock them. This one is off until you turn it on in Settings.
 
 Scripts inside a PDF never run: the engine is built without JavaScript, and Liberleaf has no other way to run them.
 
@@ -20,7 +21,7 @@ One printing choice, Print Native, has Windows read the page's drawing commands 
   <img src="docs/images/about-closeup-light.png" width="472" alt="Liberleaf's About box showing its safety status: the sandbox, the PDF engine build, OCR on this computer, and update checks off.">
 </picture>
 
-Help > About shows what is protecting you.
+Help > About shows the sandbox, the PDF engine, text recognition and whether update checks are on.
 
 ## Your antivirus can check inside locked PDFs
 
@@ -29,13 +30,13 @@ Help > About shows what is protecting you.
   <img src="docs/images/antivirus-closeup-light.png" width="736" alt="Liberleaf's Settings: before the antivirus check turns on, it says that Microsoft Defender may send suspicious files to Microsoft, with buttons to turn the check on anyway, open Windows Security, or leave it off.">
 </picture>
 
-An antivirus normally checks files as they're opened, but it usually can't look inside a PDF that needs a password to open. If you turn on the check in Settings, Liberleaf asks your antivirus about each PDF before it opens. Once you unlock a protected one, it also asks about the attachments and scripts inside. If your antivirus calls something unsafe, or Liberleaf gets no answer, the PDF stays closed. An antivirus may read only part of a large file, and doesn't say so.
+An antivirus normally checks files as they're opened, but it usually can't look inside a PDF that needs a password to open. If you turn on the check in Settings, Liberleaf asks your antivirus about each PDF before it opens, and about the attachments and scripts inside. For a protected one, it does that once you unlock it. If your antivirus calls something unsafe, Liberleaf gets no answer, or part of the PDF can't be checked, the PDF stays closed. An antivirus may read only part of a large file, and doesn't say so.
 
-It works through a part of Windows made for this. So far we've tested it only with Microsoft Defender. No antivirus finds everything, so this comes on top of the two lines of defence, not instead of them.
+It works through a part of Windows made for this. So far we've tested it only with Microsoft Defender. No antivirus finds everything, so this comes on top of the other two lines of defense, not instead of them.
 
 ## Each document is kept apart
 
-Every tab gets its own sandboxed program, so a harmful PDF can't reach your other open documents through it. You can share one to save memory, and Settings says what that would risk.
+Every tab gets its own sandboxed program, so a harmful PDF is kept from reaching your other open documents through it. You can share one to save memory, and Settings says what that would risk.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/worker-per-tab-closeup-dark.png">
@@ -61,7 +62,7 @@ Both copies look the same. With boxes drawn on top, every phone number and ID is
 **Known limits:**
 
 - Listing words doesn't find words inside pictures, such as scans. Draw boxes there.
-- Attached files, scripts and hidden layers are removed only if you tick them.
+- Attached files, scripts and hidden layers are removed only if you check their boxes. Words inside an attached file, such as a Word document, may not be found, so remove attachments if you're not sure.
 - The second reader doesn't check text inside repeating patterns or soft masks (rare ways of drawing on a page), or what an embedded font reveals.
 
 For anything critical, look over the result yourself.
@@ -73,7 +74,7 @@ For anything critical, look over the result yourself.
   <img src="docs/images/link-warning-closeup-light.png" width="472" alt="Liberleaf's warning before opening a PDF link whose text says PayPal but whose address goes to a look-alike site. It shows the full address, the real site, and warnings about look-alike letters, the @ trick and an unencrypted address.">
 </picture>
 
-A link's text can say anything. This one says PayPal, but goes to a site whose name only looks like it. Liberleaf shows the full address and explains the tricks it finds: letters from another alphabet, a fake name before "@", no encryption.
+A link's text can say anything. This one says PayPal, but goes to a site whose name only looks like it. For web links, Liberleaf shows the full address and explains the tricks it finds: letters from another alphabet, a fake name before "@", no encryption.
 
 ## Text recognition never uploads your document
 
@@ -91,7 +92,7 @@ It runs on your computer, and only when you ask. It reads English only for now.
   <img src="docs/images/page-save-closeup-light.png" width="472" alt="Liberleaf asking before it saves page changes into the original file: pages were changed, so saving rewrites the whole file, and it offers to save a copy instead.">
 </picture>
 
-Saving into your file is always your choice, and a crash while saving can't leave you with half a file.
+Liberleaf asks the first time it saves into your file, and every time pages changed. A crash while saving can't leave you with half a file.
 
 ## Passwords, explained honestly
 
@@ -113,6 +114,6 @@ Update checks are off until you turn them on. [Privacy](PRIVACY.md) lists everyt
 
 ## What we don't claim
 
-- Liberleaf is in alpha, and no outside company has audited it.
+- Liberleaf is in alpha.
 - No sandbox is perfect. It makes an attack much harder, not impossible.
 - Test builds aren't code-signed yet.
