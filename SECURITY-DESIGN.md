@@ -18,10 +18,10 @@ One printing choice, Print Native, has Windows read the page's drawing commands 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/about-closeup-dark.png">
-  <img src="docs/images/about-closeup-light.png" width="472" alt="Liberleaf's About box showing its safety status: the sandbox, the PDF engine build, OCR on this computer, and update checks off.">
+  <img src="docs/images/about-closeup-light.png" width="472" alt="Liberleaf's About box showing its safety status: the sandbox, the PDF engine build, OCR on this computer, and the antivirus check and update checks off.">
 </picture>
 
-Help > About shows the sandbox, the PDF engine, text recognition and whether update checks are on.
+Help > About shows the sandbox, the PDF engine, text recognition, and whether the antivirus check and update checks are on.
 
 ## Your antivirus can check inside locked PDFs
 
@@ -40,7 +40,7 @@ Every tab gets its own sandboxed program, and Windows keeps those programs out o
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/worker-per-tab-closeup-dark.png">
-  <img src="docs/images/worker-per-tab-closeup-light.png" width="736" alt="Liberleaf's Settings, Advanced page: each document gets its own sandboxed worker unless you choose to share one, with a plain explanation of what sharing would risk.">
+  <img src="docs/images/worker-per-tab-closeup-light.png" width="736" alt="Liberleaf's Settings, Advanced page: safety limits on how much one PDF may take up, and a switch, off here, to share one sandboxed worker between tabs, with a plain explanation of what sharing would risk.">
 </picture>
 
 ## Redaction removes the content, and checks
