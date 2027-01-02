@@ -4,6 +4,10 @@
 
 Not yet. Liberleaf is in alpha and there's no public release.
 
+## Can I help test it?
+
+Yes, please. We're working toward a first public release soon and are looking for volunteer alpha testers on Windows. [Here is how to join](https://clearwall-labs.github.io/testing.html). [Privacy](PRIVACY.md#if-you-volunteer-as-a-tester) says what happens to your address.
+
 ## Is it free?
 
 Yes, and it will stay free: no paid version, ads or account.

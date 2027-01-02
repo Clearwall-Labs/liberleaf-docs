@@ -16,6 +16,7 @@ Nothing on this page is finished yet. The order can change, and there are no dat
 ## Next
 
 - **Everyday gaps:** a list of attached files, two-page view, a hand tool, better touch support
+- **Printing:** one print window with a preview, printing on both sides, several pages on a sheet, booklets and posters
 - **Sign and stamp:** a picture of your signature, stamps, watermarks, page numbers, headers and footers, Bates numbers for legal work
 - **Pictures:** turn pictures into a PDF and pages into pictures, add a picture to a page, crop pages
 - **Safety tools:** see what's hidden in a PDF, with its scripts explained in plain words; make a safe copy without scripts and hidden data; find emails, phone numbers and ID numbers to redact
@@ -33,7 +34,7 @@ Nothing on this page is finished yet. The order can change, and there are no dat
 - Convert to and from Word and other office formats; copy tables to a spreadsheet; e-books; PDF/A for archives
 - Scan straight into Liberleaf, and straighten and clean up scans
 - Batch jobs, saved steps and watched folders
-- Booklets and several pages on a sheet; measuring distances and areas
+- Measuring distances and areas
 
 ## Later: study and research
 

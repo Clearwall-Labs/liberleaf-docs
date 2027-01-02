@@ -2,7 +2,7 @@
 
 **Your PDFs are your business. Keep them that way.**
 
-**[Website](https://clearwall-labs.github.io/liberleaf-docs/)** · [Features](FEATURES.md) · [Roadmap](ROADMAP.md) · [FAQ](FAQ.md) · [Privacy](PRIVACY.md)
+**[Website](https://clearwall-labs.github.io/liberleaf-docs/)** · **[How it keeps you safe](SECURITY-DESIGN.md)** · [Features](FEATURES.md) · [Roadmap](ROADMAP.md) · [FAQ](FAQ.md) · [Privacy](PRIVACY.md)
 
 Edit pages, fill forms, mark up, turn scans into searchable text and truly redact, all on your own computer. No ads. No account. No tracking. No uploads.
 
@@ -12,6 +12,8 @@ Long document? Switch to a clean, distraction-free reader, or have it read aloud
 
 **Status: alpha.** Liberleaf already handles most everyday PDF tasks. New features and security improvements are added often. It's still being tested, so keep a backup of important files. **High on the roadmap:** editing existing text and digital signatures. There's no public release yet. The source is currently private and is planned to go public under the AGPL.
 
+**Want to help test?** We're working toward a first public release soon and are looking for volunteer alpha testers on Windows. [Here is how to join](https://clearwall-labs.github.io/testing.html).
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/main-dark.png">
   <img src="docs/images/main-light.png" alt="Liberleaf with a sample report open: tasks on the left, one row of annotation tools, the page with a highlight, and two comments beside it.">
@@ -19,8 +21,8 @@ Long document? Switch to a clean, distraction-free reader, or have it read aloud
 
 ## What sets it apart
 
-- **Redaction that deletes, then checks.** A black box drawn over text often leaves the text in the file. Liberleaf removes the content, checks the copy, and won't save it if a check fails. It can also find and remove the same words in the rest of the file's text. In scans and pictures, draw boxes instead.
-- **Three lines of defense against harmful PDFs.** The engines that draw your PDFs and read scans are locked in a sandbox that blocks them from opening your files, reaching the network or starting programs. Each tab gets its own by default. The rest of Liberleaf's code that reads your file is written in memory-safe Rust, and scripts inside a PDF never run. The third is off until you turn it on: your antivirus checks each PDF before it opens. That includes the attachments and scripts inside a password-protected PDF once you unlock it, where an antivirus can't normally look.
+- **Redaction that deletes, then checks.** A black box drawn over text often leaves the text in the file. Liberleaf removes the content, checks the copy, and won't save it if a check fails. A second, separate PDF reader does part of that check. It can also find and remove the same words in the rest of the file's text. In scans and pictures, draw boxes instead.
+- **Three lines of defense against harmful PDFs.** The engines that draw your PDFs and read scans are locked in a sandbox that blocks them from opening your files, reaching the network or starting programs. Each tab gets its own by default. The rest of Liberleaf's code that reads your file is written in memory-safe Rust, and scripts inside a PDF never run: the PDF engine is built without JavaScript. The third is off until you turn it on: your antivirus checks each PDF before it opens. That includes the attachments and scripts inside a password-protected PDF once you unlock it, where an antivirus can't normally look. [How it works, with pictures](SECURITY-DESIGN.md).
 - **Links show where they really go.** You see a web link's whole address before it opens, with a warning for letters from other alphabets and other tricks. You can look up what services such as VirusTotal know about it first (they get the address, a fingerprint of it, or only the site's name).
 - **Compression without guessing.** See what each choice saves, what it costs, and the exact new size, before you save. Text stays text.
 - **A reader for long documents.** Only the text, in the size, spacing and colors you like. Repeated page headers and numbers are left out. Have it read aloud, with each word marked, by the voices on your computer.
@@ -56,12 +58,12 @@ None of these are finished yet. The [roadmap](ROADMAP.md) has the full list.
 ## Project health
 
 <!-- project-health:start (filled in by a script) -->
-- **470 automated tests pass** (388 for the PDF engine and app, 82 for the interface). Last full run: Dec 28, 2026, build 0.1.0-dev.139.
+- **518 automated tests pass** (411 for the PDF engine and app, 107 for the interface). Last full run: Jan 2, 2027, build 0.1.0-dev.168.
 - **Security tests:** on Windows, tests run a small test program in the same sandbox the PDF reader uses, and confirm it can't read or write your files, open a network connection, start programs or get into another tab's sandbox.
 - **Security tests:** the redaction check is itself tested on 24 sample PDFs, most with something left behind on purpose. It has to catch every leak and pass every clean file.
 - **Checked on every push to the main version:** the engine and app tests on Windows and Linux, and the interface tests on Linux; strict code checks; damaged and random files thrown at the PDF code (fuzzing); known security problems and licenses of every Rust library; Liberleaf's own memory-unsafe code stays inside four listed parts.
 
-<sub>139 commits since Nov 16, 2026. Last code update: Dec 28, 2026. Figures as of Dec 28, 2026.</sub>
+<sub>168 commits since Nov 16, 2026. Last code update: Jan 2, 2027. Figures as of Jan 2, 2027.</sub>
 <!-- project-health:end -->
 
 ## Privacy and security

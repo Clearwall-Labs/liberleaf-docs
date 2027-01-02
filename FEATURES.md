@@ -16,7 +16,7 @@ Unless it says otherwise, everything on this page works in the current test buil
 - **Immersive reader.** Only the text, with a choice of fonts, sizes, spacing and colors, and a line focus of one, three or five lines. It fills the window or sits beside the page. Two-column papers usually read in the right order, and page headers and numbers that repeat are left out. Tables and forms read less well.
 - **Read aloud.** Each word is marked as it's read. Start at any word and set the speed from 0.5 to 4. It uses only the voices on your computer.
 - **Page colors.** Light text on dark pages, sepia, or your own colors, while pictures keep theirs. Or invert everything, pictures too. Only the screen changes, never the file or what you print.
-- **Pick up where you left off.** Tabs, pages and recent files come back, if you say yes. The list stays on your computer and you can clear it.
+- **Pick up where you left off.** Tabs, pages and recent files come back, if you say yes. The list stays on your computer. You can clear it or take one file off.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/reader-dark.png">

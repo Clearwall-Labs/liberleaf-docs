@@ -38,6 +38,8 @@
   <p>PDFs can carry attacks, so Liberleaf has three lines of defense: the engines that draw pages and read scans are locked in a sandbox, the rest of Liberleaf's code that reads them is written in memory-safe Rust, and, if you turn it on, your antivirus checks each PDF before it opens. Scripts inside a PDF never run. Links show where they really go before you click through. And when you redact something, Liberleaf doesn't just cover it: it deletes it, then checks that it's gone.</p>
   <p>Long document? Switch to a clean, distraction-free reader, or have it read aloud, without your file leaving your computer.</p>
   <p class="status"><strong>Status: alpha.</strong> Liberleaf already handles most everyday PDF tasks. New features and security improvements are added often. It's still being tested, so keep a backup of important files. <strong>High on the roadmap:</strong> editing existing text and digital signatures. There's no public release yet. The source is currently private and is planned to go public under the AGPL.</p>
+  <p><a class="go" href="https://github.com/Clearwall-Labs/liberleaf-docs/blob/main/SECURITY-DESIGN.md">See how Liberleaf keeps you safe</a></p>
+  <p><strong>Want to help test?</strong> We're working toward a first public release soon and are looking for volunteer alpha testers on Windows. <a href="https://clearwall-labs.github.io/testing.html">Here is how to join</a>.</p>
 </section>
 <figure class="wide"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/main-dark.png">
@@ -47,8 +49,8 @@
 <section id="apart">
   <h2>What sets it apart</h2>
   <div class="cards">
-    <div><h3>Redaction that deletes, then checks</h3><p>A black box drawn over text often leaves the text in the file. Liberleaf removes the content, checks the copy, and won't save it if a check fails. It can also find and remove the same words in the rest of the file's text. In scans and pictures, draw boxes instead.</p></div>
-    <div><h3>Three lines of defense against harmful PDFs</h3><p>The engines that draw your PDFs and read scans are locked in a sandbox that blocks them from opening your files, reaching the network or starting programs. Each tab gets its own by default. The rest of Liberleaf's code that reads your file is written in memory-safe Rust, and scripts inside a PDF never run. The third is off until you turn it on: your antivirus checks each PDF before it opens. That includes the attachments and scripts inside a password-protected PDF once you unlock it, where an antivirus can't normally look.</p></div>
+    <div><h3>Redaction that deletes, then checks</h3><p>A black box drawn over text often leaves the text in the file. Liberleaf removes the content, checks the copy, and won't save it if a check fails. A second, separate PDF reader does part of that check. It can also find and remove the same words in the rest of the file's text. In scans and pictures, draw boxes instead.</p></div>
+    <div><h3>Three lines of defense against harmful PDFs</h3><p>The engines that draw your PDFs and read scans are locked in a sandbox that blocks them from opening your files, reaching the network or starting programs. Each tab gets its own by default. The rest of Liberleaf's code that reads your file is written in memory-safe Rust, and scripts inside a PDF never run: the PDF engine is built without JavaScript. The third is off until you turn it on: your antivirus checks each PDF before it opens. That includes the attachments and scripts inside a password-protected PDF once you unlock it, where an antivirus can't normally look. <a href="https://github.com/Clearwall-Labs/liberleaf-docs/blob/main/SECURITY-DESIGN.md">How it works, with pictures</a>.</p></div>
     <div><h3>Links show where they really go</h3><p>You see a web link's whole address before it opens, with a warning for letters from other alphabets and other tricks. You can look up what services such as VirusTotal know about it first (they get the address, a fingerprint of it, or only the site's name).</p></div>
     <div><h3>Compression without guessing</h3><p>See what each choice saves, what it costs, and the exact new size, before you save. Text stays text.</p></div>
     <div><h3>A reader for long documents</h3><p>Only the text, in the size, spacing and colors you like. Repeated page headers and numbers are left out. Have it read aloud, with each word marked, by the voices on your computer.</p></div>
@@ -92,6 +94,10 @@
   <img src="images/redaction-proof-light.png" width="1256" height="610" alt="The same staff list redacted two ways, both shown in Microsoft Edge's PDF viewer and looking the same. With black boxes drawn on top, every phone number and employee ID is still in the file. In the copy redacted with Liberleaf, none of them are, while the names it was not asked to remove are still found.">
 </picture><figcaption>Both copies look the same. With boxes drawn on top, everything is still in the file. In the copy redacted with Liberleaf, it is gone.</figcaption></figure>
   <figure><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/antivirus-proof-dark.png">
+  <img src="images/antivirus-proof-light.png" width="1572" height="527" alt="The same harmless test PDF, locked with a password, opened twice in Liberleaf. With the antivirus check on, it stays closed and a message says: Antivirus test.pdf was not opened: your antivirus says it is not safe. With the check off, it opens, and its page says that it is harmless and is not a virus.">
+</picture><figcaption>An antivirus usually can't look inside a locked PDF. With the check turned on, yours can, once you unlock it. This is Microsoft Defender with a harmless test file.</figcaption></figure>
+  <figure><picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/link-warning-closeup-dark.png">
   <img src="images/link-warning-closeup-light.png" width="472" height="665" alt="Liberleaf's warning before opening a PDF link that poses as PayPal but goes to a look-alike site. It shows the full address, the real site, and warnings about look-alike letters, the @ trick and an unencrypted address.">
 </picture><figcaption>A link that poses as PayPal, but goes to a look-alike site.</figcaption></figure>
@@ -102,18 +108,19 @@
   <h2>Project health</h2>
 <!-- project-health:start (filled in by a script) -->
 <ul>
-  <li><strong>470 automated tests pass</strong> (388 for the PDF engine and app, 82 for the interface). Last full run: Dec 28, 2026, build 0.1.0-dev.139.</li>
+  <li><strong>518 automated tests pass</strong> (411 for the PDF engine and app, 107 for the interface). Last full run: Jan 2, 2027, build 0.1.0-dev.168.</li>
   <li><strong>Security tests:</strong> on Windows, tests run a small test program in the same sandbox the PDF reader uses, and confirm it can't read or write your files, open a network connection, start programs or get into another tab's sandbox.</li>
   <li><strong>Security tests:</strong> the redaction check is itself tested on 24 sample PDFs, most with something left behind on purpose. It has to catch every leak and pass every clean file.</li>
   <li><strong>Checked on every push to the main version:</strong> the engine and app tests on Windows and Linux, and the interface tests on Linux; strict code checks; damaged and random files thrown at the PDF code (fuzzing); known security problems and licenses of every Rust library; Liberleaf's own memory-unsafe code stays inside four listed parts.</li>
 </ul>
-<p class="small">139 commits since Nov 16, 2026. Last code update: Dec 28, 2026. Figures as of Dec 28, 2026.</p>
+<p class="small">168 commits since Nov 16, 2026. Last code update: Jan 2, 2027. Figures as of Jan 2, 2027.</p>
 <!-- project-health:end -->
 </section>
 
 <section id="faq">
   <h2>Questions</h2>
   <h3>Can I download it?</h3><p>Not yet. Liberleaf is in alpha and there's no public release.</p>
+  <h3>Can I help test it?</h3><p>Yes, please. We're working toward a first public release soon and are looking for volunteer alpha testers on Windows. <a href="https://clearwall-labs.github.io/testing.html">Here is how to join</a>. <a href="https://github.com/Clearwall-Labs/liberleaf-docs/blob/main/PRIVACY.md#if-you-volunteer-as-a-tester">What happens to your address</a>.</p>
   <h3>Is it free?</h3><p>Yes, and it will stay free: no paid version, ads or account.</p>
   <h3>Is it open source?</h3><p>That's the plan. The source is currently private and is planned to go public under the AGPL.</p>
   <h3>Is it made with AI?</h3><p>Mostly, yes. <a href="https://github.com/Clearwall-Labs/liberleaf-docs/blob/main/AI-DISCLOSURE.md">What that means</a>.</p>
